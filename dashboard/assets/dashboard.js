@@ -9,5 +9,5 @@
   if(roleSelect)roleSelect.addEventListener('change',e=>setRole(e.target.value));
   if(menuToggle&&sidebar)menuToggle.addEventListener('click',()=>sidebar.classList.toggle('open'));
   document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));link.classList.add('active');const labels={overview:'Ringkasan',athletes:'Data Atlet',training:'Latihan & Absensi',scoring:'Skoring Panahan',reports:'Rapor Atlet',events:'Event & Prestasi',payments:'Pembayaran',coaches:'Pelatih & Pengguna',settings:'Pengaturan'};document.getElementById('pageTitle').textContent=labels[link.dataset.section]||'Ringkasan';if(sidebar)sidebar.classList.remove('open')}));
-  setRole('admin');
+  // Peran aktual dimuat dan ditetapkan oleh dashboard-auth.js setelah sesi diverifikasi.
 })();

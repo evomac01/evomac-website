@@ -1,0 +1,13 @@
+(() => {
+  const roleSelect=document.getElementById('rolePreview'),sidebar=document.getElementById('sidebar'),menuToggle=document.getElementById('menuToggle');
+  const roles={
+    admin:{title:'Admin EVOMAC',description:'Admin mengelola pengguna, atlet, jadwal, penilaian, laporan, dan pengaturan klub.',welcome:'Kelola aktivitas klub, pembinaan atlet, dan perkembangan latihan dari satu tempat.',heading:'Ikhtisar klub',metrics:['Total atlet','Sesi latihan','Rapor tersedia','Perlu ditindaklanjuti']},
+    coach:{title:'Pelatih EVOMAC',description:'Pelatih mengelola kelompok binaan, absensi, skor enam anak panah, dan evaluasi teknik atlet.',welcome:'Pantau sesi latihan dan catat perkembangan atlet binaan.',heading:'Aktivitas kepelatihan',metrics:['Atlet binaan','Sesi mendatang','Skor belum diinput','Evaluasi tertunda']},
+    parent:{title:'Orang Tua Atlet',description:'Orang tua hanya dapat melihat atlet yang terhubung dan diizinkan pada akun mereka.',welcome:'Lihat perkembangan latihan dan laporan putra-putri Anda.',heading:'Perkembangan atlet',metrics:['Kehadiran','Sesi latihan','Rapor terbaru','Skor terakhir']}
+  };
+  function setRole(role){const d=roles[role]||roles.admin;document.getElementById('roleTitle').textContent=d.title;document.getElementById('roleDescription').textContent=d.description;document.getElementById('welcomeText').textContent=d.welcome;document.getElementById('metricHeading').textContent=d.heading;document.querySelectorAll('.metric-card').forEach((c,i)=>c.querySelector('.metric-top span').textContent=d.metrics[i]);document.querySelectorAll('.admin-only').forEach(e=>e.hidden=role!=='admin');document.querySelector('.avatar').textContent=role==='admin'?'A':role==='coach'?'P':'O'}
+  if(roleSelect)roleSelect.addEventListener('change',e=>setRole(e.target.value));
+  if(menuToggle&&sidebar)menuToggle.addEventListener('click',()=>sidebar.classList.toggle('open'));
+  document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));link.classList.add('active');const labels={overview:'Ringkasan',athletes:'Data Atlet',training:'Latihan & Absensi',scoring:'Skoring Panahan',reports:'Rapor Atlet',events:'Event & Prestasi',payments:'Pembayaran',coaches:'Pelatih & Pengguna',settings:'Pengaturan'};document.getElementById('pageTitle').textContent=labels[link.dataset.section]||'Ringkasan';if(sidebar)sidebar.classList.remove('open')}));
+  setRole('admin');
+})();

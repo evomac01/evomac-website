@@ -220,7 +220,7 @@ create policy "sessions_read_admin_coach_or_linked_parent" on public.training_se
 using (
   public.is_admin()
   or coach_user_id = auth.uid()
-  or exists (select 1 from public.attendance a where a.session_id = id and public.can_access_athlete(a.athlete_id))
+  or exists (select 1 from public.attendance a where a.session_id = training_sessions.id and public.can_access_athlete(a.athlete_id))
 );
 drop policy if exists "sessions_coach_insert" on public.training_sessions;
 create policy "sessions_coach_insert" on public.training_sessions for insert to authenticated
@@ -237,7 +237,7 @@ create policy "attendance_read_linked" on public.attendance for select to authen
 using (public.can_access_athlete(athlete_id));
 drop policy if exists "attendance_staff_insert" on public.attendance;
 create policy "attendance_staff_insert" on public.attendance for insert to authenticated
-with check (public.is_admin() or (public.current_user_role() = 'coach' and exists (select 1 from public.training_sessions s where s.id = session_id and s.coach_user_id = auth.uid()) and exists (select 1 from public.coach_athletes ca where ca.athlete_id = athlete_id and ca.coach_user_id = auth.uid())));
+with check (public.is_admin() or (public.current_user_role() = 'coach' and exists (select 1 from public.training_sessions s where s.id = session_id and s.coach_user_id = auth.uid()) and exists (select 1 from public.coach_athletes ca where ca.athlete_id = attendance.athlete_id and ca.coach_user_id = auth.uid())));
 drop policy if exists "attendance_staff_update" on public.attendance;
 create policy "attendance_staff_update" on public.attendance for update to authenticated
 using (public.is_admin() or (public.current_user_role() = 'coach' and exists (select 1 from public.training_sessions s where s.id = session_id and s.coach_user_id = auth.uid())))
@@ -247,7 +247,7 @@ drop policy if exists "scores_read_linked" on public.arrow_scores;
 create policy "scores_read_linked" on public.arrow_scores for select to authenticated using (public.can_access_athlete(athlete_id));
 drop policy if exists "scores_staff_insert" on public.arrow_scores;
 create policy "scores_staff_insert" on public.arrow_scores for insert to authenticated
-with check (public.is_admin() or (public.current_user_role() = 'coach' and exists (select 1 from public.training_sessions s where s.id = session_id and s.coach_user_id = auth.uid()) and exists (select 1 from public.coach_athletes ca where ca.athlete_id = athlete_id and ca.coach_user_id = auth.uid())));
+with check (public.is_admin() or (public.current_user_role() = 'coach' and exists (select 1 from public.training_sessions s where s.id = session_id and s.coach_user_id = auth.uid()) and exists (select 1 from public.coach_athletes ca where ca.athlete_id = arrow_scores.athlete_id and ca.coach_user_id = auth.uid())));
 drop policy if exists "scores_staff_update" on public.arrow_scores;
 create policy "scores_staff_update" on public.arrow_scores for update to authenticated
 using (public.is_admin() or (public.current_user_role() = 'coach' and exists (select 1 from public.training_sessions s where s.id = session_id and s.coach_user_id = auth.uid())))
@@ -257,8 +257,8 @@ drop policy if exists "evaluations_read_linked" on public.evaluations;
 create policy "evaluations_read_linked" on public.evaluations for select to authenticated using (public.can_access_athlete(athlete_id));
 drop policy if exists "evaluations_staff_manage" on public.evaluations;
 create policy "evaluations_staff_manage" on public.evaluations for all to authenticated
-using (public.is_admin() or (public.current_user_role() = 'coach' and coach_user_id = auth.uid() and exists (select 1 from public.coach_athletes ca where ca.athlete_id = athlete_id and ca.coach_user_id = auth.uid())))
-with check (public.is_admin() or (public.current_user_role() = 'coach' and coach_user_id = auth.uid() and exists (select 1 from public.coach_athletes ca where ca.athlete_id = athlete_id and ca.coach_user_id = auth.uid())));
+using (public.is_admin() or (public.current_user_role() = 'coach' and coach_user_id = auth.uid() and exists (select 1 from public.coach_athletes ca where ca.athlete_id = evaluations.athlete_id and ca.coach_user_id = auth.uid())))
+with check (public.is_admin() or (public.current_user_role() = 'coach' and coach_user_id = auth.uid() and exists (select 1 from public.coach_athletes ca where ca.athlete_id = athlete_reports.athlete_id and ca.coach_user_id = auth.uid())));
 
 drop policy if exists "reports_read_published_linked" on public.athlete_reports;
 create policy "reports_read_published_linked" on public.athlete_reports for select to authenticated

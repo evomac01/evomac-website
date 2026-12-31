@@ -258,7 +258,7 @@ create policy "evaluations_read_linked" on public.evaluations for select to auth
 drop policy if exists "evaluations_staff_manage" on public.evaluations;
 create policy "evaluations_staff_manage" on public.evaluations for all to authenticated
 using (public.is_admin() or (public.current_user_role() = 'coach' and coach_user_id = auth.uid() and exists (select 1 from public.coach_athletes ca where ca.athlete_id = evaluations.athlete_id and ca.coach_user_id = auth.uid())))
-with check (public.is_admin() or (public.current_user_role() = 'coach' and coach_user_id = auth.uid() and exists (select 1 from public.coach_athletes ca where ca.athlete_id = athlete_reports.athlete_id and ca.coach_user_id = auth.uid())));
+with check (public.is_admin() or (public.current_user_role() = 'coach' and coach_user_id = auth.uid() and exists (select 1 from public.coach_athletes ca where ca.athlete_id = evaluations.athlete_id and ca.coach_user_id = auth.uid())));
 
 drop policy if exists "reports_read_published_linked" on public.athlete_reports;
 create policy "reports_read_published_linked" on public.athlete_reports for select to authenticated
